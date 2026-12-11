@@ -1,5 +1,20 @@
+:root {
+    --red: #d22;
+    --green: #171;
+}
+
 .hidden {
     display: none !important;
+}
+
+body {
+    background: var(--red);
+    color: var(--green);
+}
+
+button {
+    background: var(--green);
+    color: var(--red);
 }
 
 #setup {
