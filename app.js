@@ -44,15 +44,28 @@ function rdmChoice(l) {
 }
 
 function defineCibles(nameInputs) {
-    const cibles = {};
     const participants = [];
     for (let i = 0; i < nameInputs.length; i++) {
-        participants.push(nameInputs[i].value);
+        participants.push(nameInputs[i].value.trim());
     }
-    participants.forEach(participant => {
-        cibles[participant] = rdmChoice(participants.filter(p => p !== participant));
-    })
-    return cibles;
+
+    const cibles = {};
+    const targets = [...participants];
+
+    for (let attempt = 0; attempt < 1000; attempt++) {
+        for (let i = targets.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [targets[i], targets[j]] = [targets[j], targets[i]];
+        }
+
+        if (participants.every((participant, i) => participant !== targets[i])) {
+            participants.forEach((participant, i) => {
+                cibles[participant] = targets[i];
+            });
+            return cibles;
+        }
+    }
+    throw new Error('Impossible de créer les attributions.');
 }
 
 // Event Listener
@@ -69,14 +82,24 @@ go_btn.addEventListener('click', () => {
         alert('Remplissez le nom de chaque participant.');
         return;
     }
+    const names = [...nameInputs].map(input => input.value.trim());
+    if (new Set(names).size !== names.length) {
+        alert('Chaque participant doit avoir un nom différent.');
+        return;
+    }
     setup_div.classList.add('hidden');
     attributions_div.classList.remove('hidden');
+    attributions_div.innerHTML = '';
+
     const cibles = defineCibles(nameInputs);
-    for (i = 0; i < nameInputs.length; i++) {
+    for (let i = 0; i < nameInputs.length; i++) {
         const card = document.createElement('div');
-        card.innerText = nameInputs[i].value;
+        const participant = nameInputs[i].value.trim();
+        card.className = 'card';
+        card.innerText = participant;
         card.addEventListener('click', () => {
-            alert('Ta cible secrète est: ' + cibles[nameInputs[i].value]);
+            alert('Ta cible secrète est : ' + cibles[participant]);
+            card.classList.add('revealed');
         });
         attributions_div.appendChild(card);
     }
