@@ -1,6 +1,7 @@
 :root {
     --red: #d22;
     --green: #171;
+    --white: #efe;
 }
 
 .hidden {
@@ -9,12 +10,12 @@
 
 body {
     background: var(--red);
-    color: var(--green);
+    color: var(--white);
 }
 
 button {
     background: var(--green);
-    color: var(--red);
+    color: var(--white);
 }
 
 #setup {
