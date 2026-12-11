@@ -13,33 +13,41 @@ const maxParticipants = 30;
 
 // init
 participants_nb_select.innerHTML = '';
-for (let i = minParticipants; i < maxParticipants; i++) {
+for (let i = minParticipants; i <= maxParticipants; i++) {
     const option = document.createElement('option');
     option.value = i;
     option.innerText = i;
     participants_nb_select.appendChild(option);
 }
 
-// Event Listener
-participants_nb_select.addEventListener('change', () => {
+function renderParticipantsInputs() {
     participants_names_div.innerHTML = '';
-    for (let i = 0; i < participants_nb_select.ariaValueMax; i++) {
+    const participantsCount = Number(participants_nb_select.value);
+
+    for (let i = 0; i < participantsCount; i++) {
         const label = document.createElement('label');
-        label.for = 'name-input-' + i;
-        label.innerText = 'Nom du participant ' + i;
+        label.htmlFor = 'name-input-' + i;
+        label.innerText = 'Nom du participant ' + (i + 1);
 
         const textInput = document.createElement('input');
-        textInput.type = 'text'
+        textInput.type = 'text';
         textInput.id = 'name-input-' + i;
 
-        participants_names_div.appendChild(label, textInput);
+        participants_names_div.appendChild(label);
+        participants_names_div.appendChild(textInput);
     }
-})
+}
+
+// Event Listener
+participants_nb_select.addEventListener('change', renderParticipantsInputs);
+renderParticipantsInputs();
 
 go_btn.addEventListener('click', () => {
+    const nameInputs = participants_names_div.querySelectorAll('input');
+
     if (
-        participants_nb_select.value !== null
-        && [...participants_nb_select.querySelectorAll('input')].every(i => i.value !== '')
+        nameInputs.length === Number(participants_nb_select.value)
+        && [...nameInputs].every(input => input.value.trim() !== '')
     ) {
         setup_div.classList.add('hidden');
         attributions_div.classList.remove('hidden');
