@@ -1,4 +1,7 @@
 // Références DOM
+const setup_div = document.querySelector('div#setup');
+const attributions_div = document.querySelector('div#attributions');
+
 const participants_nb_select = document.querySelector('select#participants-nb');
 const participants_names_div = document.querySelector('div#participants-names');
 const participants_names = [];
@@ -38,6 +41,7 @@ go_btn.addEventListener('click', () => {
         participants_nb_select.value !== null
         && [...participants_nb_select.querySelectorAll('input')].every(i => i.value !== '')
     ) {
-        window.location = './attributions.html';
+        setup_div.classList.add('hidden');
+        attributions_div.classList.remove('hidden');
     }
 })
