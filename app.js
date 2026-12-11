@@ -19,6 +19,7 @@ for (let i = minParticipants; i <= maxParticipants; i++) {
     option.innerText = i;
     participants_nb_select.appendChild(option);
 }
+renderParticipantsInputs();
 
 function renderParticipantsInputs() {
     participants_names_div.innerHTML = '';
@@ -40,16 +41,18 @@ function renderParticipantsInputs() {
 
 // Event Listener
 participants_nb_select.addEventListener('change', renderParticipantsInputs);
-renderParticipantsInputs();
 
 go_btn.addEventListener('click', () => {
     const nameInputs = participants_names_div.querySelectorAll('input');
 
-    if (
-        nameInputs.length === Number(participants_nb_select.value)
-        && [...nameInputs].every(input => input.value.trim() !== '')
-    ) {
-        setup_div.classList.add('hidden');
-        attributions_div.classList.remove('hidden');
+    if (!(nameInputs.length === Number(participants_nb_select.value))) {
+        alert('Choisissez le nombre de prticipants');
+        return;
+    } 
+    if (![...nameInputs].every(input => input.value.trim() !== '')) {
+        alert('Remplissez le nom de chaque participant.');
+        return;
     }
+    setup_div.classList.add('hidden');
+    attributions_div.classList.remove('hidden');
 })
