@@ -44,7 +44,16 @@ button {
     padding-right: 30px;
 }
 
+#setup #main {
+    height: 50vh;
+}
+
+#setup br {
+    height: 40vh;
+}
+
 #setup #remerciements {
+    height: 10vh;
     font-size: 0.8rem;
     justify-self: end;
 }
