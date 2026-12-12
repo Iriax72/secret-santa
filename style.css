@@ -2,6 +2,7 @@
     --red: #d22;
     --green: #171;
     --white: #efe;
+    --g-white: #cfc;
 }
 
 .hidden {
@@ -16,6 +17,8 @@ body {
 button {
     background: var(--green);
     color: var(--white);
+    min-height: 60px;
+    border-radius: 8px;
 }
 
 #setup {
@@ -49,13 +52,13 @@ button {
 
 .card {
     cursor: pointer;
-    border: 1px solid #ccc;
     border-radius: 8px;
     padding: 24px 12px;
     text-align: center;
-    background: #fff;
+    background: var(--white);
+    color: var(--red);
 }
 
 .card.revealed {
-    background: #e8f5e9;
+    background: var(--g-white);
 }
