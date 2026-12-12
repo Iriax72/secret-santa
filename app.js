@@ -89,6 +89,8 @@ go_btn.addEventListener('click', () => {
     }
     setup_div.classList.add('hidden');
     attributions_div.classList.remove('hidden');
+
+    const deleteBtn = attributions_div.querySelector('btn#delete');
     attributions_div.innerHTML = '';
 
     const cibles = defineCibles(nameInputs);
@@ -103,4 +105,10 @@ go_btn.addEventListener('click', () => {
         });
         attributions_div.appendChild(card);
     }
+    deleteBtn.addEventListener('click', () => {
+        if (confirm("Avez-vous tous bien retenu votre cible aléatoire ? Si vous confirmez, les données seront effacées.")) {
+            window.location.reload();
+        }
+    });
+    attributions_div.appendChild(deleteBtn);
 });
