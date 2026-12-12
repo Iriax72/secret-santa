@@ -90,7 +90,7 @@ go_btn.addEventListener('click', () => {
     setup_div.classList.add('hidden');
     attributions_div.classList.remove('hidden');
 
-    const deleteBtn = attributions_div.querySelector('btn#delete');
+    const deleteBtn = attributions_div.querySelector('button#delete');
     attributions_div.innerHTML = '';
 
     const cibles = defineCibles(nameInputs);
