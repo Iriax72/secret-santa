@@ -44,6 +44,11 @@ button {
     padding-right: 30px;
 }
 
+#setup #remerciements {
+    font-size: 0.8rem;
+    justify-self: end;
+}
+
 #attributions {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
